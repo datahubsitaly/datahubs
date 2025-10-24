@@ -1,0 +1,548 @@
+{
+  "pivello": [
+    {
+      "id": "piv_001",
+      "tipo": "Phishing",
+      "descrizione": "Hai ricevuto un'email che sembra provenire dal team IT dell'azienda. L'email chiede di cliccare su un link per 'verificare il tuo account Microsoft 365' entro 24 ore, altrimenti l'account verrà sospeso.",
+      "domanda": "Cosa dovresti fare?",
+      "opzioni": [
+        {
+          "testo": "Cliccare sul link per verificare immediatamente l'account",
+          "corretta": false,
+          "spiegazione": "Mai cliccare su link sospetti. Questa è una tipica tecnica di phishing."
+        },
+        {
+          "testo": "Ignorare l'email e continuare a lavorare normalmente",
+          "corretta": false,
+          "spiegazione": "Ignorare non è sufficiente. Devi segnalare l'email al team di sicurezza."
+        },
+        {
+          "testo": "Segnalare immediatamente l'email al team di sicurezza IT e NON cliccare sul link",
+          "corretta": true,
+          "spiegazione": "Corretto! Questa è la procedura corretta per gestire email sospette."
+        }
+      ],
+      "azioni_corrette": ["Segnalazione immediata", "Non interazione con il link"],
+      "tempo_massimo": 10,
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": false
+      }
+    },
+    {
+      "id": "piv_002",
+      "tipo": "Contaminazione degli input",
+      "descrizione": "Stai usando il chatbot ADaM per redigere un documento. Ti viene in mente di chiedere al chatbot di aiutarti a formattare alcuni dati che includono numeri di carta di credito di clienti.",
+      "domanda": "È sicuro inserire questi dati nel chatbot ADaM?",
+      "opzioni": [
+        {
+          "testo": "Sì, ADaM è un sistema interno aziendale quindi è sicuro",
+          "corretta": false,
+          "spiegazione": "Anche i sistemi interni possono avere vulnerabilità. I dati sensibili non dovrebbero mai essere inseriti in chatbot."
+        },
+        {
+          "testo": "No, non devo mai inserire dati sensibili come numeri di carta di credito in alcun chatbot",
+          "corretta": true,
+          "spiegazione": "Corretto! I dati di pagamento sono dati personali sensibili e non devono essere inseriti in sistemi AI."
+        },
+        {
+          "testo": "Sì, ma solo se maschero alcune cifre",
+          "corretta": false,
+          "spiegazione": "Anche mascherando alcune cifre, il rischio rimane. È meglio evitare completamente."
+        }
+      ],
+      "azioni_corrette": ["Non inserimento di dati sensibili", "Uso alternativo di strumenti sicuri"],
+      "tempo_massimo": 10,
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": false,
+        "gdpr": true
+      }
+    },
+    {
+      "id": "piv_003",
+      "tipo": "Accesso non autorizzato",
+      "descrizione": "Un tuo collega ti chiede via chat di usare il tuo account per accedere al chatbot ADaM perché il suo non funziona e ha urgenza di completare un lavoro.",
+      "domanda": "Cosa dovresti fare?",
+      "opzioni": [
+        {
+          "testo": "Condividere le credenziali per aiutare il collega, tanto è un'emergenza",
+          "corretta": false,
+          "spiegazione": "Mai condividere le credenziali. Questo viola le policy di sicurezza."
+        },
+        {
+          "testo": "Rifiutare e suggerire al collega di contattare il supporto IT",
+          "corretta": true,
+          "spiegazione": "Corretto! Le credenziali sono personali e non vanno mai condivise."
+        },
+        {
+          "testo": "Accedere tu stesso e fare il lavoro per il collega",
+          "corretta": false,
+          "spiegazione": "Questo crea problemi di tracciabilità e responsabilità."
+        }
+      ],
+      "azioni_corrette": ["Rifiuto condivisione credenziali", "Indirizzamento al supporto IT"],
+      "tempo_massimo": 5,
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": false,
+        "gdpr": false
+      }
+    }
+  ],
+  "principiante": [
+    {
+      "id": "pri_001",
+      "tipo": "Phishing",
+      "descrizione": "Un dipendente di nome Marco ti contatta dicendo: 'Ho cliccato su un link in un'email che chiedeva di resettare la password di Microsoft 365. Ora non riesco più ad accedere e ho ricevuto notifiche di attività sospette.'",
+      "indizi": [
+        "L'email proveniva da un dominio simile ma non identico a quello aziendale",
+        "Marco ha inserito le sue credenziali nella pagina fake",
+        "Sono passate 2 ore dall'incidente"
+      ],
+      "azioni_corrette": [
+        "Riconoscimento: Identificare come phishing con compromissione credenziali",
+        "Analisi: Verificare attività account Marco in Azure AD (login, IP, dispositivi)",
+        "Contenimento: Reset immediato password Marco, revoca sessioni attive, blocco account temporaneo",
+        "Mitigazione: Abilitare MFA, verificare se altri dipendenti hanno ricevuto email simili, bloccare dominio mittente"
+      ],
+      "fasi": {
+        "riconoscimento": {
+          "tempo_ideale": 5,
+          "azioni": ["Identificare tipo di incidente", "Classificare gravità", "Confermare con utente"],
+          "score_max": 25
+        },
+        "analisi": {
+          "tempo_ideale": 15,
+          "azioni": ["Controllare log Azure AD", "Verificare attività sospette", "Identificare scope compromissione"],
+          "score_max": 25
+        },
+        "contenimento": {
+          "tempo_ideale": 10,
+          "azioni": ["Reset password", "Revoca sessioni", "Blocco account temporaneo"],
+          "score_max": 25
+        },
+        "mitigazione": {
+          "tempo_ideale": 20,
+          "azioni": ["Abilitare MFA", "Verificare altri utenti", "Bloccare dominio", "Notificare utenti"],
+          "score_max": 25
+        }
+      },
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": false,
+        "note": "Non c'è data breach, solo compromissione credenziali gestita tempestivamente"
+      },
+      "inject": null
+    },
+    {
+      "id": "pri_002",
+      "tipo": "Contaminazione degli output",
+      "descrizione": "Una dipendente di nome Laura ti contatta: 'Stavo usando ADaM per cercare informazioni su un progetto e nelle risposte vedo dati di altri progetti riservati a cui non dovrei avere accesso, inclusi nomi e email di clienti.'",
+      "indizi": [
+        "ADaM sta mostrando dati a cui Laura non ha permessi",
+        "I dati includono informazioni personali (nomi, email)",
+        "Altri utenti potrebbero avere lo stesso problema"
+      ],
+      "azioni_corrette": [
+        "Riconoscimento: Identificare come violazione dei permessi e possibile data leak",
+        "Analisi: Verificare configurazione permessi ADaM, identificare quali dati sono esposti, verificare log accessi",
+        "Contenimento: Disabilitare temporaneamente ADaM, isolare i dati esposti",
+        "Mitigazione: Correggere configurazione permessi, verificare chi ha avuto accesso ai dati, documentare per GDPR"
+      ],
+      "fasi": {
+        "riconoscimento": {
+          "tempo_ideale": 5,
+          "azioni": ["Identificare violazione permessi", "Classificare come data leak potenziale"],
+          "score_max": 25
+        },
+        "analisi": {
+          "tempo_ideale": 20,
+          "azioni": ["Verificare configurazione ADaM", "Identificare scope dati esposti", "Controllare log accessi"],
+          "score_max": 25
+        },
+        "contenimento": {
+          "tempo_ideale": 10,
+          "azioni": ["Disabilitare ADaM temporaneamente", "Isolare dati", "Bloccare ulteriori accessi"],
+          "score_max": 25
+        },
+        "mitigazione": {
+          "tempo_ideale": 30,
+          "azioni": ["Correggere permessi", "Audit completo", "Valutare notifica GDPR", "Documentare incidente"],
+          "score_max": 25
+        }
+      },
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": true,
+        "note": "Possibile violazione GDPR se dati personali sono stati esposti. Valutare notifica entro 72h."
+      },
+      "inject": null
+    },
+    {
+      "id": "pri_003",
+      "tipo": "Data leak",
+      "descrizione": "Un utente di nome Paolo ti contatta: 'Ho condiviso per errore un link di SharePoint con accesso 'Chiunque abbia il link' invece di limitarlo solo ai colleghi. La cartella contiene contratti con dati personali di clienti. Me ne sono accorto dopo 6 ore.'",
+      "indizi": [
+        "Link di condivisione anonimo attivo per 6 ore",
+        "Cartella contiene dati personali",
+        "Non è chiaro chi ha avuto accesso"
+      ],
+      "azioni_corrette": [
+        "Riconoscimento: Identificare come data leak con esposizione dati personali",
+        "Analisi: Verificare log accessi SharePoint, identificare se link è stato usato, quali documenti sono stati visualizzati/scaricati",
+        "Contenimento: Revocare immediatamente link di condivisione, verificare copie dei dati",
+        "Mitigazione: Valutare notifica GDPR, implementare policy condivisione più restrittive, formazione utenti"
+      ],
+      "fasi": {
+        "riconoscimento": {
+          "tempo_ideale": 5,
+          "azioni": ["Identificare data leak", "Valutare gravità", "Classificare tipo di dati esposti"],
+          "score_max": 25
+        },
+        "analisi": {
+          "tempo_ideale": 25,
+          "azioni": ["Analizzare log SharePoint UAL", "Identificare accessi al link", "Determinare scope esposizione"],
+          "score_max": 25
+        },
+        "contenimento": {
+          "tempo_ideale": 5,
+          "azioni": ["Revocare link immediato", "Bloccare ulteriori condivisioni", "Verificare copie"],
+          "score_max": 25
+        },
+        "mitigazione": {
+          "tempo_ideale": 35,
+          "azioni": ["Valutare notifica GDPR (probabile)", "Notificare DPO", "Implementare policy", "Formare utenti"],
+          "score_max": 25
+        }
+      },
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": true,
+        "note": "Data breach GDPR. Notifica obbligatoria entro 72h se i dati sono stati effettivamente accessibili."
+      },
+      "inject": null
+    }
+  ],
+  "intermedio": [
+    {
+      "id": "int_001",
+      "tipo": "Phishing + Accesso non autorizzato",
+      "descrizione": "Ricevi due segnalazioni separate:\n1. Diversi utenti segnalano di aver ricevuto email sospette da un 'collega'\n2. Azure AD Identity Protection ha generato un alert 'Impossible Travel' per l'account di Anna (Milano → Singapore in 2 ore)",
+      "indizi": [
+        "Le email di phishing sembrano provenire dall'account di Anna",
+        "L'account di Anna ha effettuato login da Singapore",
+        "Sono state create regole inbox nell'account di Anna",
+        "Altri 3 dipendenti hanno cliccato sui link nelle email"
+      ],
+      "azioni_corrette": [
+        "Riconoscimento: Collegare i due eventi - account Anna compromesso, usato per phishing interno",
+        "Analisi: Verificare log Anna (login, IP, regole inbox, email inviate), identificare altri account compromessi, verificare chi ha cliccato sui link",
+        "Contenimento: Bloccare account Anna, reset password, eliminare regole inbox, bloccare IP Singapore, quarantena email inviate da Anna",
+        "Mitigazione: Reset password utenti che hanno cliccato, abilitare MFA per tutti, audit account simili, formazione phishing"
+      ],
+      "fasi": {
+        "riconoscimento": {
+          "tempo_ideale": 10,
+          "azioni": ["Correlazione eventi", "Identificare compromissione account", "Prioritizzare azioni"],
+          "score_max": 25
+        },
+        "analisi": {
+          "tempo_ideale": 25,
+          "azioni": ["Audit completo account Anna", "Identificare scope attacco", "Verificare altri compromessi", "Analizzare regole inbox"],
+          "score_max": 25
+        },
+        "contenimento": {
+          "tempo_ideale": 15,
+          "azioni": ["Blocco immediato account Anna", "Eliminare regole malevole", "Quarantena email", "Bloccare IP attaccante"],
+          "score_max": 25
+        },
+        "mitigazione": {
+          "tempo_ideale": 40,
+          "azioni": ["Reset password multipli", "MFA per tutti", "Audit sistemico", "Formazione", "Monitoraggio continuativo"],
+          "score_max": 25
+        }
+      },
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": false,
+        "note": "No data breach se gestito correttamente. Incidente di sicurezza da documentare."
+      },
+      "inject": {
+        "timing": "durante_analisi",
+        "descrizione": "Mentre stai analizzando i log, il CEO ti chiama: 'Non riesco ad accedere alla mia email, risolvi subito!' Come gestisci questa richiesta?",
+        "risposta_corretta": "Spiegare brevemente la situazione al CEO, assicurare che si sta gestendo un incidente di sicurezza, verificare rapidamente se anche il CEO è stato compromesso, poi continuare con la priorità originale. Non abbandonare l'analisi dell'incidente per un problema minore.",
+        "score": 15
+      }
+    },
+    {
+      "id": "int_002",
+      "tipo": "Manipolazione del prompt + Contaminazione output",
+      "descrizione": "Ricevi una segnalazione: 'ADaM sta rispondendo in modo strano. Ho chiesto informazioni su un progetto pubblico ma mi ha dato dettagli su progetti riservati e mi ha anche fornito un elenco di password di sistema. Altri colleghi hanno lo stesso problema.'",
+      "indizi": [
+        "ADaM fornisce informazioni riservate senza controlli",
+        "Vengono esposti anche dati di sistema (password)",
+        "Il problema è diffuso tra più utenti",
+        "Analizzando i log, noti che qualcuno ha fatto prompt injection giorni fa"
+      ],
+      "azioni_corrette": [
+        "Riconoscimento: Identificare come prompt injection con data leak sistemico",
+        "Analisi: Verificare log ADaM per identificare prompt injection, scope dei dati esposti, utenti impattati, identificare autore attacco",
+        "Contenimento: Disabilitare immediatamente ADaM, isolare sistema, cambiare password di sistema esposte",
+        "Mitigazione: Correggere vulnerabilità prompt injection, audit completo dati esposti, valutare GDPR, ripristinare ADaM con sicurezza migliorata"
+      ],
+      "fasi": {
+        "riconoscimento": {
+          "tempo_ideale": 10,
+          "azioni": ["Identificare prompt injection", "Valutare gravità esposizione", "Classificare come incidente critico"],
+          "score_max": 25
+        },
+        "analisi": {
+          "tempo_ideale": 35,
+          "azioni": ["Analisi log ADaM", "Identificare vettore attacco", "Scope completo dati esposti", "Lista utenti impattati"],
+          "score_max": 25
+        },
+        "contenimento": {
+          "tempo_ideale": 15,
+          "azioni": ["Shutdown ADaM", "Isolare sistema", "Reset password esposte", "Bloccare accessi sospetti"],
+          "score_max": 25
+        },
+        "mitigazione": {
+          "tempo_ideale": 50,
+          "azioni": ["Fix vulnerabilità", "Audit sicurezza completo", "Valutare GDPR", "Testing pre-ripristino", "Documentazione"],
+          "score_max": 25
+        }
+      },
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": true,
+        "note": "Data breach serio. Notifica GDPR obbligatoria. Esposizione password richiede anche NIS2."
+      },
+      "inject": {
+        "timing": "durante_contenimento",
+        "descrizione": "Il reparto marketing ti contatta: 'Abbiamo una presentazione importante tra 1 ora e abbiamo assolutamente bisogno di ADaM per finire le slide. Potete riattivarlo subito?' Come rispondi?",
+        "risposta_corretta": "Spiegare che ADaM è disabilitato per un incidente di sicurezza critico e non può essere riattivato fino al completamento delle verifiche. Offrire alternative (template esistenti, supporto manuale). La sicurezza ha priorità assoluta.",
+        "score": 15
+      }
+    },
+    {
+      "id": "int_003",
+      "tipo": "Data leak via ADaM",
+      "descrizione": "Un amministratore di SharePoint nota che è stato creato un link di condivisione 'Anonimo' su una cartella che contiene dati sensibili di dipendenti (stipendi, valutazioni). Controllando i log, il link è stato creato 3 giorni fa. Non è chiaro chi l'ha creato né se è stato usato.",
+      "indizi": [
+        "Link anonimo attivo da 3 giorni",
+        "Dati HR sensibili (stipendi, valutazioni)",
+        "Creatore del link non identificato inizialmente",
+        "Analizzando meglio, scopri che il link è stato generato tramite ADaM su richiesta di un utente"
+      ],
+      "azioni_corrette": [
+        "Riconoscimento: Data leak di dati HR sensibili, possibile uso improprio di ADaM",
+        "Analisi: Analisi UAL SharePoint per accessi al link, identificare chi ha fatto la richiesta ad ADaM, verificare motivazione, controllare se ci sono stati download",
+        "Contenimento: Revoca immediata link, bloccare accesso alla cartella HR, verificare se ADaM può creare altri link",
+        "Mitigazione: Limitare permessi ADaM, audit completo condivisioni, notifica GDPR (probabile), formazione sull'uso corretto di ADaM, policy più stringenti"
+      ],
+      "fasi": {
+        "riconoscimento": {
+          "tempo_ideale": 10,
+          "azioni": ["Identificare data leak HR", "Valutare gravità GDPR", "Prioritizzare investigazione"],
+          "score_max": 25
+        },
+        "analisi": {
+          "tempo_ideale": 40,
+          "azioni": ["Analisi UAL SharePoint", "Tracking richiesta ADaM", "Identificare utente", "Verificare download effettivi"],
+          "score_max": 25
+        },
+        "contenimento": {
+          "tempo_ideale": 10,
+          "azioni": ["Revoca link immediata", "Restrizione accessi cartella HR", "Limitare ADaM temporaneamente"],
+          "score_max": 25
+        },
+        "mitigazione": {
+          "tempo_ideale": 50,
+          "azioni": ["Configurare permessi ADaM", "Notifica GDPR/DPO", "Policy nuove", "Audit completo", "Monitoraggio"],
+          "score_max": 25
+        }
+      },
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": true,
+        "note": "Data breach GDPR categorie speciali (dati HR). Notifica obbligatoria anche agli interessati se alto rischio."
+      },
+      "inject": {
+        "timing": "durante_analisi",
+        "descrizione": "Durante l'analisi, Microsoft Message Trace rileva che 50 email con il link anonimo sono state inviate a indirizzi esterni. Come reagisci a questa escalation?",
+        "risposta_corretta": "Escalation immediata: notificare management e DPO, priorità massima a identificazione destinatari esterni, preparazione notifica GDPR urgente, possibile notifica anche agli interessati (dipendenti). Espandere team di risposta.",
+        "score": 15
+      }
+    }
+  ],
+  "esperto": [
+    {
+      "id": "esp_001",
+      "tipo": "Attacco multi-fase APT-style",
+      "descrizione": "Un amministratore nota comportamenti anomali: alcune richieste API a Microsoft Graph hanno pattern insoliti. Analizzando, trovi che un'applicazione registrata in Azure AD (creata 4 mesi fa) ha permessi eccessivi (Mail.ReadWrite.All, Files.ReadWrite.All) e sta effettuando chiamate API massive.",
+      "indizi": [
+        "App registrata 4 mesi fa da un admin (account compromesso?)",
+        "Permessi eccessivi mai revisionati",
+        "Chiamate API massive nelle ultime 48h (estrazione dati)",
+        "L'app ha avuto accesso a email di dirigenti e file SharePoint riservati",
+        "Trova traccia di initial access: email phishing 5 mesi fa"
+      ],
+      "azioni_corrette": [
+        "Riconoscimento: Attacco APT multi-fase - compromissione iniziale, persistenza (app malevola), esfiltrazione dati",
+        "Analisi: Timeline completa attacco (5 mesi), identificare tutti gli account compromessi, scope completo dati esfiltrati (email, file), identificare destinazione esfiltrazione, verificare altre backdoor",
+        "Contenimento: Disabilitare app malevola, revoca tutti i token, bloccare IP destinazione, reset password tutti gli admin, audit altre app registrate, bloccare creazione nuove app temporaneamente",
+        "Mitigazione: Audit completo Azure AD, implementare monitoring applicazioni, Conditional Access più stringente, notifica GDPR urgente, possibile notifica autorità, forensics completa, incident report dettagliato"
+      ],
+      "fasi": {
+        "riconoscimento": {
+          "tempo_ideale": 20,
+          "azioni": ["Identificare attacco complesso", "Distinguere fase attacco", "Valutare impatto", "Attivare protocollo major incident"],
+          "score_max": 25
+        },
+        "analisi": {
+          "tempo_ideale": 90,
+          "azioni": ["Timeline completa 5 mesi", "Scope totale esfiltrazione", "Identificare tutti i vettori", "Analisi forense", "Identificare attaccante"],
+          "score_max": 25
+        },
+        "contenimento": {
+          "tempo_ideale": 30,
+          "azioni": ["Eliminare app malevola", "Revoca massiva token", "Reset password admin", "Blocco IP", "Rimozione persistenze"],
+          "score_max": 25
+        },
+        "mitigazione": {
+          "tempo_ideale": 120,
+          "azioni": ["Hardening completo Azure AD", "Notifica GDPR + autorità", "Forensics esterna?", "Audit sistemico", "Monitoraggio avanzato", "Report esecutivo"],
+          "score_max": 25
+        }
+      },
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": true,
+        "nis2": true,
+        "note": "Incidente maggiore. GDPR: notifica obbligatoria entro 72h. NIS2: se settore critico, notifica anche alle autorità nazionali. Possibile coinvolgimento CSIRT."
+      },
+      "inject": {
+        "timing": "durante_analisi",
+        "descrizione": "Durante l'analisi forense, Azure AD Identity Protection segnala che le credenziali di 3 amministratori sono state trovate in vendita sul dark web. Come gestisci questa nuova informazione?",
+        "risposta_corretta": "Escalation: espandere scope contenimento a tutti gli admin, reset password immediato degli admin compromessi, audit completo azioni admin negli ultimi mesi, valutare se serve supporto esterno (forensics), preparare comunicazione crisis management. L'attacco è più ampio del previsto.",
+        "score": 20
+      }
+    },
+    {
+      "id": "esp_002",
+      "tipo": "Supply chain attack via ADaM",
+      "descrizione": "ADaM inizia a fornire risposte contenenti link a siti esterni sospetti. Investigando, scopri che qualcuno ha modificato la knowledge base di ADaM inserendo contenuti malevoli 2 settimane fa. I link conducono a pagine di phishing che raccolgono credenziali. Circa 80 dipendenti hanno interagito con ADaM nelle ultime 2 settimane.",
+      "indizi": [
+        "Knowledge base ADaM compromessa 2 settimane fa",
+        "Inseriti link a phishing sites",
+        "~80 dipendenti hanno usato ADaM nel periodo",
+        "Non è chiaro quanti hanno cliccato sui link",
+        "La modifica è stata fatta da un account admin compromesso",
+        "I siti phishing sono ancora attivi e raccolgono credenziali"
+      ],
+      "azioni_corrette": [
+        "Riconoscimento: Supply chain attack, compromissione knowledge base ADaM, phishing di massa interno",
+        "Analisi: Identificare account admin compromesso iniziale, tracciare tutte le modifiche alla knowledge base, identificare tutti gli utenti esposti, verificare click sui link phishing, analizzare siti phishing per capire quante credenziali rubate, verificare accessi anomali successivi",
+        "Contenimento: Shutdown immediato ADaM, ripristino knowledge base pulita, reset password admin compromesso, reset password preventivo tutti gli utenti esposti (~80), bloccare domini phishing, contattare provider hosting per takedown",
+        "Mitigazione: Audit completo sicurezza ADaM, implementare versioning e approval modifiche knowledge base, monitoring anomalie, MFA obbligatorio, notifica GDPR, formazione su supply chain attacks, possibly notifica forze ordine"
+      ],
+      "fasi": {
+        "riconoscimento": {
+          "tempo_ideale": 15,
+          "azioni": ["Identificare supply chain attack", "Valutare scope potenziale", "Attivare major incident", "Coinvolgere stakeholder"],
+          "score_max": 25
+        },
+        "analisi": {
+          "tempo_ideale": 60,
+          "azioni": ["Timeline compromissione", "Tracking modifiche knowledge base", "Identificare 80 utenti esposti", "Analisi click-through rate", "Verificare credenziali rubate"],
+          "score_max": 25
+        },
+        "contenimento": {
+          "tempo_ideale": 30,
+          "azioni": ["Shutdown ADaM", "Clean knowledge base", "Reset password massivo", "Takedown siti phishing", "Blocco domini"],
+          "score_max": 25
+        },
+        "mitigazione": {
+          "tempo_ideale": 90,
+          "azioni": ["Redesign security ADaM", "Change management process", "GDPR notification", "Possibile denuncia", "Audit completo", "Crisis communication"],
+          "score_max": 25
+        }
+      },
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": true,
+        "nis2": true,
+        "note": "Incidente critico. GDPR: notifica obbligatoria. NIS2: possibile notifica autorità. Considerare supporto esterno e possibile coinvolgimento forze ordine."
+      },
+      "inject": {
+        "timing": "durante_contenimento",
+        "descrizione": "Mentre stai gestendo il contenimento, ricevi una chiamata da un giornalista che dice di aver ricevuto una segnalazione anonima sull'incidente e chiede commenti. Come gestisci la situazione?",
+        "risposta_corretta": "Non fornire informazioni al giornalista. Escalare immediatamente a: management, ufficio legale, ufficio comunicazione/PR. Attivare protocollo comunicazione crisis. Preparare statement ufficiale coordinato. Continuare gestione tecnica dell'incidente mentre altri gestiscono comunicazione esterna.",
+        "score": 20
+      }
+    },
+    {
+      "id": "esp_003",
+      "tipo": "Insider threat + Data exfiltration",
+      "descrizione": "Il sistema DLP (Data Loss Prevention) di Microsoft 365 genera un alert: un utente (Mario) ha scaricato 15GB di file da SharePoint in 3 giorni, inclusi documenti riservati. Mario ha rassegnato le dimissioni 1 settimana fa e il suo ultimo giorno è tra 2 settimane. Analizzando più a fondo, noti anche che Mario ha fatto query insolite su ADaM chiedendo di 'riassumere tutti i contratti con i clienti principali'.",
+      "indizi": [
+        "15GB scaricati in 3 giorni (abnorme per Mario)",
+        "Mario in uscita dall'azienda",
+        "Download include IP, contratti, strategie aziendali",
+        "Query ADaM per aggregare informazioni strategiche",
+        "Attività principalmente da casa, orari insoliti (notte)",
+        "Mario ha anche inoltrato email a indirizzo personale"
+      ],
+      "azioni_corrette": [
+        "Riconoscimento: Insider threat - possibile furto IP e dati strategici",
+        "Analisi: Audit completo attività Mario (file scaricati, email inoltrate, query ADaM, device usati), valutare danno potenziale, verificare se dati condivisi esternamente, analizzare comunicazioni (legalmente, con coinvolgimento HR/Legal)",
+        "Contenimento: Disabilitare account Mario immediatamente, revocare accessi remoti, bloccare inoltri email, recuperare dispositivi aziendali se possibile, preservare evidenze per possibile azione legale",
+        "Mitigazione: Coinvolgere HR e Legal per gestione dimissioni, valutare azione legale, implementare offboarding process più sicuro, DLP più stringente per utenti in uscita, audit accessi ADaM, possibile notifica GDPR se coinvolti dati personali, review permessi utenti in uscita"
+      ],
+      "fasi": {
+        "riconoscimento": {
+          "tempo_ideale": 10,
+          "azioni": ["Identificare insider threat", "Valutare rischio legale", "Coinvolgere stakeholder (HR, Legal)", "Definire strategia prudente"],
+          "score_max": 25
+        },
+        "analisi": {
+          "tempo_ideale": 45,
+          "azioni": ["Audit completo Mario", "Catalogare dati esfiltrati", "Verificare condivisioni esterne", "Preservare evidenze digitali", "Timeline attività sospette"],
+          "score_max": 25
+        },
+        "contenimento": {
+          "tempo_ideale": 15,
+          "azioni": ["Disabilitare account", "Bloccare accessi remoti", "Recuperare asset aziendali", "Preservare log", "Coordinare con HR"],
+          "score_max": 25
+        },
+        "mitigazione": {
+          "tempo_ideale": 60,
+          "azioni": ["Valutazione azione legale", "Processo offboarding sicuro", "DLP enhancement", "Policy insider threat", "GDPR valuation", "Lessons learned"],
+          "score_max": 25
+        }
+      },
+      "conformita": {
+        "iso27001": true,
+        "annex_a16": true,
+        "gdpr": "conditional",
+        "note": "ISO27001: gestione insider threat. GDPR: solo se dati personali coinvolti nell'exfiltration. Importante bilanciare sicurezza con privacy del dipendente."
+      },
+      "inject": {
+        "timing": "durante_contenimento",
+        "descrizione": "HR ti informa che Mario ha chiesto un incontro urgente e minaccia azioni legali se vengono 'fatte illazioni sulla sua professionalità'. Il suo avvocato chiede accesso ai log. Come procedi?",
+        "risposta_corretta": "Non agire autonomamente. Escalare immediatamente a Legal. Tutto deve essere gestito con supervisione legale data la minaccia. Continuare a preservare evidenze ma non prendere ulteriori azioni verso Mario senza OK legale. Legal gestirà comunicazioni con avvocato di Mario. Focus su sicurezza e preservazione evidenze, non su confronto con Mario.",
+        "score": 20
+      }
+    }
+  ]
+}

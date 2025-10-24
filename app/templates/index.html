@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Incident Simulation - ADaM Security Training</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="card">
+                <h1>Cyber Incident Simulation</h1>
+                <h2>ADaM Security Training</h2>
+                <p class="subtitle">Simulazione per certificare la preparazione dei dipendenti nel riconoscere e gestire incidenti di sicurezza informatica</p>
+
+                <div class="info-box">
+                    <h3>Contesto Aziendale</h3>
+                    <ul>
+                        <li>Azienda con ~100 dipendenti</li>
+                        <li>Ambiente Microsoft 365</li>
+                        <li>Lavoro remoto frequente</li>
+                        <li>Chatbot ADaM (Copilot Microsoft)</li>
+                    </ul>
+                </div>
+
+                <form id="start-form">
+                    <div class="form-group">
+                        <label for="player-name">Il tuo nome:</label>
+                        <input type="text" id="player-name" name="player-name" required
+                               placeholder="Inserisci il tuo nome">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Livello di esperienza:</label>
+                        <div class="level-options">
+                            <div class="level-option" data-level="pivello">
+                                <input type="radio" id="level-pivello" name="level" value="pivello" required>
+                                <label for="level-pivello">
+                                    <strong>Pivello</strong>
+                                    <span>Nuovo alla sicurezza informatica. Domande a risposta multipla.</span>
+                                </label>
+                            </div>
+
+                            <div class="level-option" data-level="principiante">
+                                <input type="radio" id="level-principiante" name="level" value="principiante">
+                                <label for="level-principiante">
+                                    <strong>Principiante</strong>
+                                    <span>Conosco le basi. Scenari semplici con prove evidenti.</span>
+                                </label>
+                            </div>
+
+                            <div class="level-option" data-level="intermedio">
+                                <input type="radio" id="level-intermedio" name="level" value="intermedio">
+                                <label for="level-intermedio">
+                                    <strong>Intermedio</strong>
+                                    <span>Esperienza moderata. Scenari con correlazione e inject events.</span>
+                                </label>
+                            </div>
+
+                            <div class="level-option" data-level="esperto">
+                                <input type="radio" id="level-esperto" name="level" value="esperto">
+                                <label for="level-esperto">
+                                    <strong>Esperto</strong>
+                                    <span>Professionista security. Attacchi multi-fase complessi.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Inizia Simulazione</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Scenario Screen (Pivello) -->
+        <div id="scenario-screen-pivello" class="screen">
+            <div class="card">
+                <div class="scenario-header">
+                    <h2>Scenario <span id="scenario-number-pivello">1</span> di <span id="total-scenarios-pivello">3</span></h2>
+                    <span class="incident-type" id="incident-type-pivello">Tipo incidente</span>
+                </div>
+
+                <div class="scenario-content">
+                    <p id="scenario-description-pivello" class="scenario-description"></p>
+
+                    <div class="question-box">
+                        <p id="scenario-question-pivello" class="question"></p>
+
+                        <div id="options-container-pivello" class="options-container">
+                            <!-- Options will be inserted here dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <button id="submit-pivello" class="btn btn-primary" disabled>Conferma Risposta</button>
+            </div>
+        </div>
+
+        <!-- Scenario Screen (Other levels) -->
+        <div id="scenario-screen-advanced" class="screen">
+            <div class="card">
+                <div class="scenario-header">
+                    <h2>Scenario <span id="scenario-number">1</span> di <span id="total-scenarios">3</span></h2>
+                    <span class="incident-type" id="incident-type">Tipo incidente</span>
+                    <div class="timer">
+                        <span id="timer-display">00:00</span>
+                    </div>
+                </div>
+
+                <div class="scenario-content">
+                    <div class="alert alert-warning">
+                        <strong>Incidente Rilevato!</strong>
+                        <p id="scenario-description" class="scenario-description"></p>
+                    </div>
+
+                    <div class="indizi-box">
+                        <h3>Indizi disponibili:</h3>
+                        <ul id="indizi-list"></ul>
+                    </div>
+
+                    <!-- Inject Box (hidden by default) -->
+                    <div id="inject-box" class="inject-box" style="display: none;">
+                        <div class="alert alert-danger">
+                            <strong>EVENTO IMPREVISTO!</strong>
+                            <p id="inject-description"></p>
+                            <div class="form-group">
+                                <label for="inject-response">Come gestisci questa situazione?</label>
+                                <textarea id="inject-response" rows="3"
+                                          placeholder="Descrivi come gestiresti questo evento imprevisto..."></textarea>
+                            </div>
+                            <button id="submit-inject" class="btn btn-warning">Gestisci Evento</button>
+                        </div>
+                    </div>
+
+                    <!-- Response Form -->
+                    <div class="response-form">
+                        <h3>Gestione Incidente</h3>
+                        <p class="instructions">Descrivi le azioni che intraprenderesti per ogni fase. Sii specifico e considera i tempi.</p>
+
+                        <div class="phase-container">
+                            <div class="phase">
+                                <h4>1. Riconoscimento</h4>
+                                <textarea id="actions-recognition" placeholder="Quali azioni per identificare e classificare l'incidente?"></textarea>
+                                <div class="time-input">
+                                    <label>Tempo stimato (minuti):</label>
+                                    <input type="number" id="time-recognition" min="1" max="180" value="5">
+                                </div>
+                            </div>
+
+                            <div class="phase">
+                                <h4>2. Analisi</h4>
+                                <textarea id="actions-analysis" placeholder="Come analizzeresti l'incidente? Quali log controlleresti?"></textarea>
+                                <div class="time-input">
+                                    <label>Tempo stimato (minuti):</label>
+                                    <input type="number" id="time-analysis" min="1" max="180" value="15">
+                                </div>
+                            </div>
+
+                            <div class="phase">
+                                <h4>3. Contenimento</h4>
+                                <textarea id="actions-containment" placeholder="Quali azioni immediate per contenere l'incidente?"></textarea>
+                                <div class="time-input">
+                                    <label>Tempo stimato (minuti):</label>
+                                    <input type="number" id="time-containment" min="1" max="180" value="10">
+                                </div>
+                            </div>
+
+                            <div class="phase">
+                                <h4>4. Mitigazione</h4>
+                                <textarea id="actions-mitigation" placeholder="Come mitigheresti e previeniresti futuri incidenti?"></textarea>
+                                <div class="time-input">
+                                    <label>Tempo stimato (minuti):</label>
+                                    <input type="number" id="time-mitigation" min="1" max="180" value="20">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="submit-scenario" class="btn btn-primary">Invia Risposta</button>
+            </div>
+        </div>
+
+        <!-- Feedback Screen -->
+        <div id="feedback-screen" class="screen">
+            <div class="card">
+                <h2>Risultato Scenario</h2>
+
+                <div id="feedback-content">
+                    <!-- Feedback will be inserted here dynamically -->
+                </div>
+
+                <button id="next-scenario" class="btn btn-primary">Prossimo Scenario</button>
+                <button id="view-report" class="btn btn-success" style="display: none;">Visualizza Report Finale</button>
+            </div>
+        </div>
+
+        <!-- Final Report Screen -->
+        <div id="report-screen" class="screen">
+            <div class="card">
+                <h1>Report Finale</h1>
+
+                <div class="pokemon-badge">
+                    <div id="pokemon-display"></div>
+                </div>
+
+                <div class="report-summary">
+                    <div class="stat">
+                        <span class="stat-label">Punteggio Medio:</span>
+                        <span class="stat-value" id="avg-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Tempo Totale:</span>
+                        <span class="stat-value" id="total-time">0 min</span>
+                    </div>
+                </div>
+
+                <div class="compliance-section">
+                    <h3>Conformità Normativa</h3>
+                    <div class="compliance-grid">
+                        <div class="compliance-item">
+                            <span class="compliance-label">ISO 27001:</span>
+                            <span id="compliance-iso"></span>
+                        </div>
+                        <div class="compliance-item">
+                            <span class="compliance-label">Annex A.16:</span>
+                            <span id="compliance-annex"></span>
+                        </div>
+                        <div class="compliance-item">
+                            <span class="compliance-label">GDPR:</span>
+                            <span id="compliance-gdpr"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="scenarios-detail" class="scenarios-detail">
+                    <!-- Scenario details will be inserted here -->
+                </div>
+
+                <div class="feedback-section">
+                    <h3>Feedback Globale</h3>
+                    <div id="global-feedback">
+                        <!-- Global feedback will be inserted here -->
+                    </div>
+                </div>
+
+                <button id="restart-game" class="btn btn-primary">Nuova Simulazione</button>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Caricamento...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
